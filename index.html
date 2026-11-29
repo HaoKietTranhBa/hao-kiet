@@ -962,6 +962,11 @@ img.rkl2{object-fit:contain}.rkl2.lkd{filter:grayscale(.9) brightness(.5)}
 .susb{width:100%;text-align:left}.susb h4{margin:12px 0 6px;font-size:12px;letter-spacing:.14em;color:#e6c27a}
 .sus{padding:8px 10px;margin:4px 0;border:1px solid #7a5a2a88;border-radius:10px;background:#00000040;display:flex;flex-direction:column;gap:2px}
 .sus b{font-size:14px;color:#fff1c8}.sus span{font-size:12px;color:#cdb98f}
+/* logo xuống hạng giữ nguyên màu thật */
+#rkc.rkdn .rkcl{filter:drop-shadow(0 0 16px #0009)!important}
+/* khung nhật ký: chiều cao cố định, không nhảy khi 3-4 dòng */
+#bt #fd{flex:0 0 auto!important;height:clamp(78px,11vh,110px)!important;min-height:0!important;max-height:none!important;justify-content:flex-end!important;box-sizing:border-box}
+#bt #fd>*{line-height:1.35;flex:none}
 /* ===== Cấp độ · nhiệm vụ · xếp hạng · hồ sơ ===== */
 .mtl{display:flex;align-items:center;gap:8px;min-width:0}
 .lvc{display:flex;flex-direction:column;gap:3px;min-width:62px;padding:5px 10px 6px;border:2px solid #f2c862;border-radius:14px;background:linear-gradient(#3e160c,#1c0804);box-shadow:0 0 0 2px #2a0f08,0 3px 6px #000a;cursor:pointer}
@@ -1533,8 +1538,10 @@ const lvRew=L=>({c:50+25*L,e:L%5==0?10:0});
 const sl2=ms=>new Promise(r=>setTimeout(r,ms));
 /* kết quả sau trận */
 function rsx(h){const e=$("#rsx");if(e)e.innerHTML=h}
-function rsxFrom(d,note){if(!d)return;if(d.ok===false){rsx(`<span class="rn">${d.reason=="too_fast"?"Trận kết thúc quá nhanh – không tính thưởng":d.reason=="daily_cap"?"Đã đủ 40 trận thưởng hôm nay":""}</span>`);return}
-let h=`<span class="rx">+${d.xp} XP</span>`;if(d.mode=="p"&&d.rp!=null){const a0=Math.max(0,d.rp-d.rp_delta);h+=rkBlk(a0,d.rp);setTimeout(()=>{document.querySelectorAll("#rsx .rzb u").forEach(u=>u.style.width=u.dataset.w+"%");rkCeremony(a0,d.rp)},900)}
+function rsFix(){const n=document.querySelector("#rs .rzn"),s=document.querySelector("#rs .rzc small");if(n)n.textContent="0";if(s)s.textContent="không nhận coin";const z=document.querySelector("#rs .rzr .rzd");if(z&&mode=="r"){const k=tIdx(S.rp),nx=tiers[k+1],bar=document.querySelector("#rs .rzb");z.className="rzd";z.textContent="Trận này không tính điểm xếp hạng";const t=document.querySelector("#rs .rzt>b+span");if(t&&nx)t.textContent=S.rp+" / "+nx[1];if(bar){const lo=tiers[k][1],hi=nx?nx[1]:lo+400,p=Math.max(0,Math.min(100,(S.rp-lo)/(hi-lo)*100));bar.innerHTML='<i style="width:'+p+'%"></i>'}const h=document.querySelector("#rs .rzh2");if(h)h.textContent=nx?"Còn "+(nx[1]-S.rp)+" điểm để lên "+nx[0]:""}}
+function rsxFrom(d,note){if(!d)return;if(d.ok===false){rsFix();rsx(`<span class="rn">${d.reason=="too_fast"?"Trận kết thúc quá nhanh – không tính thưởng":d.reason=="daily_cap"?"Đã đủ 40 trận thưởng hôm nay":""}</span>`);return}
+let h=`<span class="rx">+${d.xp} XP</span>`;if(d.mode=="r"&&d.rp!=null){const a1=Math.max(0,d.rp-d.rp_delta),z=document.querySelector("#rs .rzr");if(z){const t=document.createElement("div");t.innerHTML=rkBlk(a1,d.rp);z.replaceWith(t.firstChild);setTimeout(()=>document.querySelectorAll("#rs .rzb u").forEach(u=>u.style.width=u.dataset.w+"%"),150)}setTimeout(()=>rkCeremony(a1,d.rp),1000)}
+if(d.mode=="p"&&d.rp!=null){const a0=Math.max(0,d.rp-d.rp_delta);h+=rkBlk(a0,d.rp);setTimeout(()=>{document.querySelectorAll("#rsx .rzb u").forEach(u=>u.style.width=u.dataset.w+"%");rkCeremony(a0,d.rp)},900)}
 if(note)h+=`<span class="rn">${note}</span>`;if(d.level_up)h+=`<div class="lvup">LÊN CẤP ${d.level}!</div>`;rsx(h)}
 async function pvpReport(w){if(!(S.acct&&sb))return;if(PV&&PV.fr){rsx('<span class="rn">Đấu thường với bạn bè – không tính điểm xếp hạng và coin</span>');return}if(!PV.mid||!PV.ouid){rsx('<span class="rn">Không xác định được đối thủ – trận không tính xếp hạng</span>');return}
 const mid=PV.mid,opp=PV.ouid,q=window.QM||[0,0,0,0,0,0],b0={rp:S.prp|0,xp:S.xp|0};window.QM=[0,0,0,0,0,0];
@@ -1798,7 +1805,7 @@ else if(mode=="s"){const n=win?streak:Math.max(0,(window._lastStreak||0));const 
 $("#rs").innerHTML=`<div class="bx rbx ${cl}"><div class="rzh"><small>${mode=="r"?"ĐẤU RANK":mode=="s"?"SINH TỒN · VƯỢT ẢI":mode=="h"?"SINH TỒN · ĐỘT BIẾN":mode=="p"?(pvp&&pvp.fr?"ĐẤU PHÒNG · THƯỜNG":"ĐẤU NGƯỜI · RANK"):"ĐẤU THƯỜNG"}</small><h1>${t}</h1></div>
 <div class="rzc"><span class="rzn">${c>0?"+"+c:"0"}</span><small>${c>0?"coin":"không nhận coin"}</small></div>${mid}<p class="rze">${mode=="r"?"":ex}</p><div id="rsx" class="rsx"></div>
 <button class="btn" onclick="again()">${mode=="s"&&win?"ẢI TIẾP THEO":mode=="s"?"CHƠI LẠI TỪ ĐẦU":win?"ĐẤU TIẾP":"ĐẤU LẠI"}</button><button class="btn dk" onclick="menu()">VỀ MENU</button></div>`;
-setTimeout(()=>{document.querySelectorAll("#rs .rzb u").forEach(u=>u.style.width=u.dataset.w+"%")},250);if(cer)setTimeout(()=>rkCeremony(cer[0],cer[1]),1100)}
+setTimeout(()=>{document.querySelectorAll("#rs .rzb u").forEach(u=>u.style.width=u.dataset.w+"%")},250);if(cer&&!(S.acct&&sb))setTimeout(()=>rkCeremony(cer[0],cer[1]),1100)}
 /* ===== Chọn tướng kiểu Liên Quân (không độ hiếm) ===== */
 const ROLE=["Đỡ đòn","Sát thủ","Khống chế","Sát thủ","Hỗ trợ","Sát thủ","Pháp sư","Khống chế","Sát thủ","Sát thủ","Sát thủ","Hỗ trợ"],ROLES=["Tất cả","Đỡ đòn","Sát thủ","Pháp sư","Khống chế","Hỗ trợ"];let heroF=0;
 function pHero(){const own=i=>S.own.includes(i),list=H.map((h,i)=>i).filter(i=>!heroF||ROLE[i]==ROLES[heroF]).sort((a,b)=>(own(b)-own(a))||(S.hero==b)-(S.hero==a)||a-b);
@@ -1952,7 +1959,7 @@ function gLogin(){if(!SB_URL){auMsg("Chưa kết nối máy chủ.");return}auMs
 async function gLink(){const m=$("#lkm");if(m){m.textContent="Đang chuyển sang Google...";m.style.color="#9be08a"}
 try{const s=(await sb.auth.getSession()).data.session;if(!s)throw 0;const r=await fetch(SB_URL+"/auth/v1/user/identities/authorize?provider=google&skip_http_redirect=true&redirect_to="+encodeURIComponent(GRD()),{headers:{apikey:SB_KEY,Authorization:"Bearer "+s.access_token}});const j=await r.json();if(!r.ok||!j.url)throw new Error(j.msg||j.message||j.error_description||"x");location.href=j.url}catch(e){const t=/manual|disabled/i.test(String(e.message))?"Máy chủ chưa bật “Allow manual linking”.":/provider|not enabled/i.test(String(e.message))?"Máy chủ chưa bật đăng nhập Google.":"Không chuyển được sang Google. Thử lại sau.";if(m){m.textContent=t;m.style.color="#ff9a8a"}else alert(t)}}
 async function logout(){pvpLeave();try{await sb.auth.signOut()}catch(e){}S.acct=null;location.reload()}
-const BUILD="b28-1900";
+const BUILD="b29-0800";
 function dbgNote(){return"";try{const d=JSON.parse(localStorage.getItem("hk_dbg")||"null");if(!d||Date.now()-d.t>1800000)return"";return`<div class="dbg">Lần mở liên kết gần nhất (${new Date(d.t).toLocaleTimeString("vi-VN")}): ${d.keys.length?esc(d.keys.join(", ")):"không có tham số nào trên địa chỉ"}${d.err?" · lỗi: "+esc(d.err):""}</div>`}catch(e){return""}}
 async function boot(){try{const q0=new URLSearchParams(location.hash.replace(/^#/,"")+"&"+location.search.replace(/^\?/,""));const ks=[...q0.keys()].filter(k=>k);if(ks.length)localStorage.setItem("hk_dbg",JSON.stringify({t:Date.now(),keys:ks,err:q0.get("error_description")||q0.get("error_code")||""}))}catch(e){}
 const rec=/type=recovery/.test(location.hash),hh=location.hash,oq=new URLSearchParams(hh.replace(/^#/,"")+"&"+location.search.replace(/^\?/,""));sbInit();if(!sb){menu();return}hitStart();
