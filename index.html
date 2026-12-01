@@ -1075,6 +1075,9 @@ img.rkl2{object-fit:contain}.rkl2.lkd{filter:grayscale(.9) brightness(.5)}
 #foin .foh{font:800 13px/1.2 system-ui;letter-spacing:.12em;color:#ffd45a}#foin p{margin:6px 0 10px;font:600 14px/1.35 system-ui}
 #foin .fob{display:flex;gap:8px}#foin .fob .btn{flex:1;margin:0}
 @keyframes foin{from{transform:translate(-50%,-30px);opacity:0}}
+@keyframes hxtp{0%,100%{opacity:1}50%{opacity:.86}}
+@keyframes rkhs{to{opacity:1}}@keyframes rkhf{0%,100%{opacity:1}50%{opacity:.9}}@keyframes rkhu{to{opacity:1}}
+.xscr *,.xscr *::before,.xscr *::after{animation-play-state:paused!important}
 /* ===== Cấp độ · nhiệm vụ · xếp hạng · hồ sơ ===== */
 .mtl{display:flex;align-items:center;gap:8px;min-width:0}
 .lvc{display:flex;flex-direction:column;gap:3px;min-width:62px;padding:5px 10px 6px;border:2px solid #f2c862;border-radius:14px;background:linear-gradient(#3e160c,#1c0804);box-shadow:0 0 0 2px #2a0f08,0 3px 6px #000a;cursor:pointer}
@@ -1340,6 +1343,9 @@ img.rkl2{object-fit:contain}.rkl2.lkd{filter:grayscale(.9) brightness(.5)}
 .hxt button.on svg{opacity:1;color:#fff3c0;filter:drop-shadow(0 0 4px #ffd77a)}
 .hxt button.on::after{content:"";position:absolute;left:50%;bottom:-9px;width:0;height:0;margin-left:-8px;border:8px solid transparent;border-top-color:#ffd77a;border-bottom:0;filter:drop-shadow(0 2px 3px #000a)}
 @keyframes hxtp{0%,100%{filter:drop-shadow(0 0 4px #ff8a3a88)}50%{filter:drop-shadow(0 0 12px #ffc04acc)}}
+.hxrk{display:flex;align-items:center;gap:8px;text-align:left;background:#00000055;border:1px solid #e8b84a88;border-radius:12px;padding:4px 10px 4px 6px}
+.hxrk .rkw,.hxrk>img{flex:none}.hxrk span{display:flex;flex-direction:column;min-width:0}
+.hxrk b{font-size:15px;color:#ffe3a0;line-height:1.25}.hxrk small{font-size:10.5px;color:#f6dfab;font-weight:700;line-height:1.25}
 </style></head><body>
 <div id="sc" class="scr"></div>
 <div id="au" class="scr"></div>
@@ -1498,7 +1504,7 @@ pop=cl;xp=act==1?cl:new Set();draw();burst(cl,act==2?2:0);snd("p",cb);upd();awai
 busy=false}
 async function swap(w,a,b){busy=true;if(skip==w){skip=-1;sel=null;flt(w,"Mất nước đổi ô!","#9ad0ff");draw();busy=false;return}const mv2=()=>{const dx=((b%8)-(a%8))*100,dy=((b>>3)-(a>>3))*100;g[a].mx=dx;g[a].my=dy;g[b].mx=-dx;g[b].my=-dy};[g[a],g[b]]=[g[b],g[a]];mv2();sel=null;draw();await sl(180);g[a].mx=g[a].my=g[b].mx=g[b].my=0;
 if(!findM(g).length){[g[a],g[b]]=[g[b],g[a]];mv2();draw();await sl(180);g[a].mx=g[a].my=g[b].mx=g[b].my=0;draw();busy=false;return}
-await resolve(w,[a,b]);if(!ended&&!moves().length){g=gen();draw()}busy=false}
+await resolve(w,[a,b]);if(!ended&&!moves().length){g=gen();draw();regenFx()}busy=false}
 $("#bd").addEventListener("click",e=>{const el=e.target.closest(".c");if(!el||turn!=0||busy||ended||stunned)return;const i=+el.dataset.i;snd("m");
 if(sel===null)sel=i;else if(sel===i)sel=null;else if(Math.abs(sel-i)==8||Math.abs(sel-i)==1&&(sel>>3)==(i>>3)){const a=sel;myMove(a,i);return}else sel=i;draw()});
 const mkI=(n,f)=>[...Array(n)].map((_,i)=>f(i)).join("");
@@ -1547,7 +1553,7 @@ if(h==8){heal(10);P.xt=1;F(w,"+10 HP","#5aff7a",0);F(w,"THÊM LƯỢT!","#7aff9a
 if(h==9&&b)F(T,"KẾT LIỄU! +15","#ff4a3a",0);
 if(h==11){P.mp=Math.min(80,P.mp+25);P.sh=Math.max(P.sh||0,15);F(w,"HỒI MANA!","#6ab0ff",0);F(w,"KHIÊN 15%","#ffd23c",1)}
 upd()}
-function aiMove(){const ms=moves();if(!ms.length){g=gen();draw();aiT=500;return}
+function aiMove(){const ms=moves();if(!ms.length){g=gen();draw();regenFx();aiT=500;return}
 const P=pl[0],A=pl[1];let best=null,bs=-1;
 ms.forEach(([i,j,m])=>{let s=Math.random()*(diff>3?.8:diff<1?7:1.8);m.forEach(x=>{let w=[3,1.5,1.5,2.5,2,2.2][x.t];if(x.t==0&&P.hp<40)w*=2.5;if(x.t==1&&A.hp<60)w*=3;if(x.t==3&&P.poi)w*=2;if(x.t==4&&A.mp>=45&&A.mp<80)w*=2.5;s+=w*(x.n-1)+(x.n>3?3:0)});if(s>bs){bs=s;best=[i,j]}});
 busy=true;aiSel=best[0];draw();
@@ -1733,7 +1739,7 @@ const ost=(h)=>{const e=$("#ost");if(e)e.innerHTML=h};
 const ocode=()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789".split("").sort(()=>Math.random()-.5).slice(0,4).join("");
 function tx(m){if(!PV.room)return;m.n=++PV.seq;PV.out.push(m);if(m.s)PV.out.forEach(x=>{if(x!==m&&x.s)delete x.s});while(PV.out.length>1&&JSON.stringify(PV.out).length>3000)PV.out.shift();PV.room.presence({o:PV.out}).catch(()=>{})}
 const snap=()=>({p:JSON.parse(JSON.stringify(pl)),g:g.map(c=>c?c.t+6*c.s:-1),turn,tt:Math.round(tt*10)/10,tot,st:stunned,rs});
-function applySnap(s){if(!pl||ended||!s||!s.p)return;pl=[Object.assign({},s.p[1]),Object.assign({},s.p[0])];g=s.g.map(v=>v<0?null:{t:v%6,s:v/6|0});const nt=1-s.turn,ch=nt!=turn||s.tot!=tot;turn=nt;tt=s.tt;tot=s.tot;stunned=s.st?1:0;rs=s.rs|0;sel=null;draw();upd();if(ch){turnMsg(0);if(s.st)bg(turn,"CHOÁNG!","#ffe27a",0,1)}}
+function applySnap(s){if(!pl||ended||!s||!s.p)return;pl=[Object.assign({},s.p[1]),Object.assign({},s.p[0])];if(!g||g.length!=s.g.length||g.some((c,i)=>(c?c.t+6*c.s:-1)!==s.g[i]))g=s.g.map(v=>v<0?null:{t:v%6,s:v/6|0});const nt=1-s.turn,ch=nt!=turn||s.tot!=tot;turn=nt;tt=s.tt;tot=s.tot;stunned=s.st?1:0;rs=s.rs|0;sel=null;draw();upd();if(ch){turnMsg(0);if(s.st)bg(turn,"CHOÁNG!","#ffe27a",0,1)}}
 const okMv=(a,b)=>Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&b>=0&&a<64&&b<64&&(Math.abs(a-b)==8||Math.abs(a-b)==1&&(a>>3)==(b>>3));
 async function pump(){if(PV.pumping)return;const P=PV;P.pumping=1;try{while(P.q&&P.q.length&&PV===P){let k=0;while((busy||ul)&&k++<150)await sl(60);const m=P.q.shift();try{await onMsg(m)}catch(e){console.warn("pvp",e)}}}finally{P.pumping=0}}
 async function onMsg(m){switch(m.t){
@@ -1778,8 +1784,7 @@ const ids=[L[i],L[j]].map(p=>String(p.presence.hkq.sid).replace(/[^a-z0-9]/g,"")
 R.presence({hkq:{sid,t:t0}});ost("Đang tìm đối thủ...")}
 function pOnline(){pvpLeave();if(!(S.acct&&sb)){pg("ĐẤU ONLINE",`<div class="ol"><p>Cần đăng nhập để đấu online và lên bảng xếp hạng.</p><button class="btn big" onclick="pAuth()">ĐĂNG NHẬP</button><button class="btn dk" onclick="menu()">QUAY LẠI</button></div>`);return}const h=S.hero!=null&&S.own.includes(S.hero)?S.hero:S.own[0];S.hero=h;
 pg("ĐẤU ONLINE",`<div class="ol"><div class="ohero">${por(h)}<div><b>${H[h][0]}</b><small>${H[h][1]}</small></div><button class="btn sm" onclick="pHero()">ĐỔI</button></div>
-<div class="orank">Xếp hạng PvP: <b>${S.prp|0}</b> ${tBadge(S.prp)} · ${S.pvw|0} thắng - ${S.pvl|0} thua</div><label class="olb">Tên hiển thị<input id="onk" class="oin" maxlength="14" value="${esc(nick())}" oninput="S.nick=this.value.trim().slice(0,14)||S.nick;sv()" onchange="nickSrv()"></label>
-<div class="aiw"><div class="ait">ĐẤU RANK · NGƯỜI THẬT</div>
+<div class="orank">Xếp hạng PvP: <b>${S.prp|0}</b> ${tBadge(S.prp)} · ${S.pvw|0} thắng - ${S.pvl|0} thua</div><div class="aiw"><div class="ait">ĐẤU RANK · NGƯỜI THẬT</div>
 <button class="btn big" onclick="pvpQuick()">GHÉP TRẬN XẾP HẠNG<br><small>Thắng +25 điểm +50 coin · thua −15 điểm${(S.prp|0)>=1500?" · Cao Thủ: ±1 sao":""}</small></button>
 <div class="ait">BẠN BÈ ĐANG ONLINE</div><div id="fol">${typeof foBox=="function"?foBox():""}</div>
 <div class="ait">ĐẤU THƯỜNG · CHƠI VỚI BẠN BÈ</div>
@@ -2124,7 +2129,7 @@ const BIO=["Đinh Bộ Lĩnh (924–979) sinh ra ở Hoa Lư, Ninh Bình, thuở
 function pp(i){const h=H[i],o=S.own.includes(i),m=(typeof mastOf=="function")?mastOf(i):0;$("#pp").innerHTML=`<div class="bx pb"><div class="pbs"><img src="${HI[i]}"><h2>${h[0]}</h2><div class="pbt">${TITLES[i]}</div><small>${h[4]} · ${ROLE[i]}</small>
 <div class="ftw"><div class="ftt">TIỂU SỬ</div><p class="ftl bio">${BIO[i]}</p></div><div class="ftw"><div class="ftt">CHIẾN CÔNG</div>${FEATS[i].map(t=>`<p class="ftl">${cap(t)}</p>`).join("")}</div>
 <p class="pbl"><b>NỘI TẠI:</b> ${cap(PS[i])}</p><p class="pbl"><b>CHỈ SỐ:</b> HP 150 · Mana 80</p><div class="ulw"><div class="ftt">TUYỆT KỸ</div><b>${h[1]}</b><span class="ulc">⚡ CẦN 80 MANA · DÙNG 1 LẦN MỖI KHI ĐẦY</span><p>${h[6]}</p></div>${o&&typeof mastBadge=="function"?`<p class="pbl"><b>THÀNH THẠO:</b> ${mastBadge(m)}</p>`:""}</div>
-<div class="pbb"><button class="btn dk lbpv" onclick="prev(${i})">▶ XEM TRƯỚC TUYỆT KỸ</button><button class="btn" ${o?`onclick="S.hero=${i};sv();setHeroSrv(${i});$('#pp').classList.remove('on');menu()"`:"disabled"}>${o?"CHỌN TƯỚNG NÀY":"CHƯA MỞ"}</button><button class="btn dk" onclick="$('#pp').classList.remove('on')">ĐÓNG</button></div></div>`;$("#pp").classList.add("on");const _s=$("#pp .pbs");if(_s)_s.scrollTop=0}
+<div class="pbb"><button class="btn dk lbpv" onclick="prev(${i})">▶ XEM TRƯỚC TUYỆT KỸ</button><button class="btn" ${o?`onclick="S.hero=${i};sv();setHeroSrv(${i});$('#pp').classList.remove('on');if(window._hrt){window._hrt=0;pOnline()}else menu()"`:"disabled"}>${o?"CHỌN TƯỚNG NÀY":"CHƯA MỞ"}</button><button class="btn dk" onclick="$('#pp').classList.remove('on')">ĐÓNG</button></div></div>`;$("#pp").classList.add("on");const _s=$("#pp .pbs");if(_s)_s.scrollTop=0}
 /* ===== Hướng dẫn các chế độ ===== */
 function pGuide(){const G=[["⚔️","ĐẤU THƯỜNG","Luyện tập với AI, không ảnh hưởng điểm xếp hạng.","Thắng nhận +20 coin. Thua không mất gì. Phù hợp để thử tướng mới và làm quen cách ghép."],
 ["🏆","ĐẤU RANK","Leo hạng: Đồng → Bạc → Vàng → Bạch Kim → Kim Cương → Cao Thủ.","Thắng +25 điểm và +50 coin, thua −15 điểm. Hạng càng cao AI càng khó. Lên Cao Thủ thì tính sao: thắng +1 sao, thua −1 sao. Mỗi tướng có điểm thành thạo riêng trên bảng xếp hạng tướng."],
@@ -3079,7 +3084,7 @@ function cine3(i,w,hitCb){return new Promise(res=>{
  const font=document.fonts?Promise.all(['italic 800 40px "Noto Serif"','800 40px "Noto Serif"','600 24px "Noto Serif"'].map(f=>document.fonts.load(f,s.s+s.n+s.n.toUpperCase()+s.era+s.role+'TUYỆT KỸ'+'NAM QUỐC SƠN HÀ ĐẾ CƯ'+'BIA THỬ CHIÊU'))).catch(()=>{}):0;
  const wait=m=>m.decode?m.decode().catch(()=>{}):0;
  Promise.race([Promise.all([wait(hi),wait(art),wait(fimg),font]),new Promise(r=>setTimeout(r,900))]).then(()=>{
-  el.className="on";V.size();V.makeBG(hi);V.setCards(V.makeCard(hi,{name:s.n,role:s.role,c:s.c}),PL?V.makeCard(fimg,{name:SKI[fi].n,role:"Đối thủ",c:"#e0301c",foe:1}):null);
+  el.className="on";V.size();V.makeBG(hi);V.setCards(V.makeCard(hi,{name:s.n,role:s.role,c:s.c}),PL?V.makeCard(fimg,{name:SKI[fi].n,role:w==1?"Bạn":"Đối thủ",c:"#e0301c",foe:1}):null);
   const info={skill:s.s,name:s.n,c:s.c},INTRO=V.INTRO;let rt=0;V.P.length=V.TX.length=0;
   /* mốc thời gian (ms) */
   const BOOM=800,SUMMON=950,FIRE=2450,HIT=2950,two=sc.two||0,END=HIT+(two?2500:2150);
@@ -3090,13 +3095,21 @@ function cine3(i,w,hitCb){return new Promise(res=>{
    const tg=PL?PL[1-w]:null,before=tg?tg.hp:0;if(k)V.TX.length=0;callHit(k);hitN=k+1;if(i==10&&k==0&&PL)S.crit=!!PL[w].cr;let dmg=tg?Math.max(0,before-tg.hp):0;if(!dmg)dmg=DMV[i];
    if(dmg>0){const parts=[Math.round(dmg*.24),Math.round(dmg*.33)];parts.push(dmg-parts[0]-parts[1]);parts.forEach((n,j)=>V.say(String(n),EX+(j-1)*74*Z,Math.max(y-(170+(j%2)*46)*Z,V.H*(V.PORT?.38:.47)+(j%2?0:30)),50,"#ffd9a0","#ff3a14",j*.1,1.1));
     V.say("−"+dmg,EX-(V.PORT?20:0),Math.max(y-300*Z,V.H*(V.PORT?.27:.36)),big?112:92,"#fffbd0","#ff8a0a",.36,1.45,"#5a0800")}};
-  const finish=()=>{if(ended)return;ended=true;window.__bgHook=null;cancelAnimationFrame(raf);while(hitN<(i==10?2:1)){callHit(hitN);hitN++}el.className="";V.TX.length=V.P.length=0;el.removeEventListener("click",finish);res()};
+  const finish=()=>{if(ended)return;ended=true;window.__bgHook=null;window.__mir=0;if(V.hero0){V.hero=V.hero0;V.foe=V.foe0;V.cutin=V.cutin0}try{delete V.x.fillText;delete V.x.strokeText}catch(e){}cancelAnimationFrame(raf);while(hitN<(i==10?2:1)){callHit(hitN);hitN++}el.className="";V.TX.length=V.P.length=0;el.removeEventListener("click",finish);res()};
   el.addEventListener("click",finish);
   {const stk={c:0,e:0};window.__bgHook=(o,txt,col)=>{if(ended)return false;if(/^-\d+ HP$/.test(txt))return true;const side=(o==w)?"c":"e",n=stk[side]++%4;V.say(txt,side=="c"?V.CX+(V.PORT?40:0):V.EX-(V.PORT?30:0),V.GY+(150+n*50)*V.Z,40,"#fff",col,.12,1.35);return true}}
+  const MIR=(w==1&&!window._pv);
+  V.hero0=V.hero0||V.hero;V.foe0=V.foe0||V.foe;V.cutin0=V.cutin0||V.cutin;
+  const unf=(px,f)=>{const X=V.x;window.__mir=0;X.save();X.translate(px,0);X.scale(-1,1);X.translate(-px,0);f();X.restore();window.__mir=1};
+  V.hero=MIR?(px,...a)=>unf(px,()=>V.hero0(px,...a)):V.hero0;
+  V.foe=MIR?(px,...a)=>unf(px,()=>V.foe0(px,...a)):V.foe0;
+  V.cutin=MIR?(...a)=>{const X=V.x;window.__mir=0;X.save();X.translate(V.W,0);X.scale(-1,1);V.cutin0(...a);X.restore();window.__mir=1}:V.cutin0;
+  if(MIR){const X=V.x,ft=X.fillText,sk=X.strokeText;X.fillText=function(s,px,py,m){if(!window.__mir)return ft.call(this,s,px,py,m);this.save();this.translate(px,0);this.scale(-1,1);ft.call(this,s,0,py,m);this.restore()};X.strokeText=function(s,px,py,m){if(!window.__mir)return sk.call(this,s,px,py,m);this.save();this.translate(px,0);this.scale(-1,1);sk.call(this,s,0,py,m);this.restore()}}
   const lerpMP=u=>80+(gs().cm-80)*u;
   const draw=()=>{const x=V.x,{W,H,GY,CX,EX,Z,seg,eo}=V;V.frame(t);
    x.save();x.globalAlpha=1;x.fillStyle="#000";x.fillRect(0,0,W,H);
    if(shake>.5){x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake)}
+   window.__mir=MIR?1:0;if(MIR){x.translate(W,0);x.scale(-1,1)}
    const zoom=1+.05*eo(seg(t,SUMMON,FIRE))*(1-seg(t,FIRE,FIRE+300));x.translate(CX,GY);x.scale(zoom,zoom);x.translate(-CX,-GY);
    x.drawImage(V.BG,0,0);
    const dark=seg(t,0,300)*(1-.7*seg(t,END-500,END));x.fillStyle=`rgba(0,4,8,${.52*dark})`;x.fillRect(-60,-60,W+120,H+120);
@@ -3139,7 +3152,7 @@ function cine3(i,w,hitCb){return new Promise(res=>{
    V.stepParts(draw.dt/1000);
    V.bloom(.75);
    V.stepText(draw.dt/1000);
-   x.restore();
+   x.restore();window.__mir=0;
    V.FX2.hud(t,FIRE,HIT,pal);};
   const step=now=>{if(ended)return;let dt=Math.min(50,now-last);last=now;if(now<hold)dt*=.08;if(window.__freeze!=null)dt=Math.min(dt,Math.max(0,window.__freeze-rt));rt+=dt;t=Math.max(0,rt-INTRO);draw.dt=dt;shake*=Math.pow(.88,dt/16.7);
    if(!fired.i){fired.i=1;SND3.drum();SND3.whoosh();flash("#ffe2a0",.4)}
@@ -3195,6 +3208,10 @@ async function pFrHist(id){const nm=esc(FO.nm[id]||"Bạn bè");pg("LỊCH SỬ 
  const rows=d.rows||[],w=rows.filter(x=>x.r==1).length;
  pg("LỊCH SỬ BẠN BÈ",`<div class="frc"><div class="frn"><b><i class="frd ${foSt(id)}"></i>${nm}</b><small>${foTxt(id)}</small></div></div><p class="hfs">Đối đầu với bạn: bạn thắng ${d.w|0} · thua ${d.l|0}</p><p class="hfs">${rows.length} trận gần nhất của ${nm}: ${w} thắng · ${rows.filter(x=>x.r==0).length} thua</p><div class="hfl">${rows.length?rows.map(x=>{const cl=x.r==1?"w":x.r==0?"l":"d",tx=x.r==1?"THẮNG":x.r==0?"THUA":"HÒA",dl=(x.m=="r"||x.m=="p")&&x.d?`<i class="${x.d>0?"up2":"dn2"}">${x.d>0?"+":"−"}${Math.abs(x.d)}</i>`:"",hn=x.h!=null&&H[x.h]?H[x.h][0]:"",oh=x.oh!=null&&H[x.oh]?H[x.oh][0]:"";
  return`<div class="hfr ${cl}"><div class="hft2"><b>${tx}</b>${dl}<small>${MDN[x.m]||""}${x.q?" · bỏ cuộc":""}</small><em>${fmtT(x.t)}</em></div><div class="hfm"><span>${esc(hn)}${x.o?` ⚔ <b>${esc(x.n||"Đối thủ")}</b>${oh?" ("+esc(oh)+")":""}`:""}</span></div></div>`}).join(""):'<p class="gi">Bạn ấy chưa có trận nào.</p>'}</div><button class="btn dk" onclick="pFriends()">‹ QUAY LẠI BẠN BÈ</button>`)}
+/* cuộn mượt: tạm dừng mọi hiệu ứng lặp khi đang cuộn */
+(()=>{let t=0;addEventListener("scroll",()=>{if(!t)document.body.classList.add("xscr");clearTimeout(t);t=setTimeout(()=>{t=0;document.body.classList.remove("xscr")},160)},{passive:true,capture:true})})();
+/* hết nước đi → xáo bàn có thông báo (không đổi bàn đột ngột) */
+function regenFx(){try{bg(turn,"HẾT NƯỚC ĐI · XÁO LẠI BÀN","#ffe27a",0,1)}catch(e){}try{const b=document.getElementById("bd");b&&b.animate([{opacity:.15,transform:"scale(.95)"},{opacity:1,transform:"none"}],{duration:520,easing:"ease-out"})}catch(e){}}
 
 /* ===== SẢNH v3: bố cục mới (đầu trang, 2 tab, banner, thẻ chế độ, thanh dưới) ===== */
 const LBI={home:'<path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/>',hero:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 10h6M12 10v6"/>',task:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8.5l1.6 1.6L14 6.8M9 14h6M9 17h4"/>',cup:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4.5a3 3 0 003.6 4M16 6h3.5a3 3 0 01-3.6 4M12 13v4M8.5 20h7M10 17h4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/>',gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/>'};
@@ -3211,12 +3228,12 @@ o.innerHTML=`<div class="hxsb"><h3>CÀI ĐẶT</h3><button class="btn dk" id="hx
 o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o);
 $("#hxs1").onclick=()=>{S.mus=S.mus===0?1:0;sv();lbSet()};$("#hxs2").onclick=()=>{S.sfx=S.sfx===0?1:0;sv();lbSet()};
 $("#hxs3").onclick=()=>{o.remove();pGuide()};$("#hxs4").onclick=()=>o.remove()}
-function menu(){window._lbm=1;pvpLeave();ended=true;show("sc");$("#sc").className="scr on hxm"+(window._mAn?"":" mfirst");window._mAn=1;
+function menu(){window._hrt=0;window._lbm=1;pvpLeave();ended=true;show("sc");$("#sc").className="scr on hxm"+(window._mAn?"":" mfirst");window._mAn=1;
 const h=S.hero!=null&&S.own.includes(S.hero)?S.hero:S.own[0];S.hero=h;const rp=S.rp|0,D=dvOf(rp);
 const M=[["ĐẤU THƯỜNG",8,"Luyện tập, thử tướng mới","+20 Coin",1,"pk('a')",0],["ĐẤU RANK",0,"Thăng hạng, thử thách AI","+25 điểm",0,"pk('r')",1],["VƯỢT ẢI",3,"Máu giữ qua từng ải · BOSS","Kỷ lục "+(S.best|0)+" ải",0,"streak=0;window.SVhp=0;pk('s')",0],["ĐỘT BIẾN",6,"Luật ngẫu nhiên mỗi trận","+30 Coin",1,"pk('h')",0]];
 $("#sc").scrollTop=0;
 $("#sc").innerHTML=`<i class="mdeco"></i>${lbHead()}${lbTabs(0)}
-<div class="hxb" onclick="pk('r')"><img src="${HI[h]}" alt=""><div class="hxbn"><b>${H[h][0]}</b><button onclick="event.stopPropagation();pHero()">⇄ ĐỔI</button></div><div class="hxbt"><h2>ĐẤU RANK<br><span>THĂNG HẠNG</span></h2><p>Leo hạng để nhận thưởng · ${D.name} · ${rp} điểm</p><button class="hxgo">${lbSv('<path d="M5 12h13M13 6l6 6-6 6"/>')}BẮT ĐẦU NGAY</button></div><i class="hxcn k1"></i><i class="hxcn k2"></i><i class="hxcn k3"></i><i class="hxcn k4"></i></div>
+<div class="hxb" onclick="pk('r')"><img src="${HI[h]}" alt=""><div class="hxbn"><b>${H[h][0]}</b><button onclick="event.stopPropagation();pHero()">⇄ ĐỔI</button></div><div class="hxbt"><h2>ĐẤU RANK<br><span>THĂNG HẠNG</span></h2><div class="hxrk">${rkLogo(tIx(rp),52)}<span><b>${D.name}</b><small>${rp} điểm · Leo hạng nhận thưởng</small></span></div><button class="hxgo">${lbSv('<path d="M5 12h13M13 6l6 6-6 6"/>')}BẮT ĐẦU NGAY</button></div><i class="hxcn k1"></i><i class="hxcn k2"></i><i class="hxcn k3"></i><i class="hxcn k4"></i></div>
 <div class="hxs"><b>CHẾ ĐỘ CHƠI</b><small>Chọn chế độ để bắt đầu</small></div>
 <div class="hxg2">${M.map((m,i)=>`<div class="hxm2${m[6]?" on":""}" onclick="${m[5]}"><i class="hxk k1"></i><i class="hxk k2"></i><i class="hxk k3"></i><i class="hxk k4"></i><div class="hxma"><img src="${KI[m[1]]}" alt=""></div><h3>${["Đấu Thường","Đấu Rank","Vượt Ải","Đột Biến"][i]}</h3><hr><p>${["Luyện tập • "+m[3],"Xếp hạng • "+m[3],"Nhiều ải • "+m[3],"Biến thể • "+m[3]][i]}</p></div>`).join("")}</div>
 <div class="hxx"><button onclick="pGacha()"><img src="${II[4]}" alt=""><span><b>GACHA</b><small>Quay tướng mới</small></span></button><button onclick="pBag()"><img src="${II[1]}" alt=""><span><b>TÚI ĐỒ</b><small>Mảnh · Tinh Hoa</small></span></button></div>
@@ -3227,9 +3244,9 @@ const pv=S.prp|0,k=tIx(pv),D=dvOf(pv);let pc,l1,l2;
 if(k>=5){const r=(pv-1500)%25;pc=r*4;l1="★ "+starN(pv)+" sao";l2=r+"/25 điểm"}else{const sz=D.hi+1-D.lo;pc=Math.min(100,(pv-D.lo)/sz*100);l1=D.name;l2=(pv-D.lo)+"/"+sz+" điểm"}
 $("#sc").className="scr on hxm";show("sc");$("#sc").scrollTop=0;
 $("#sc").innerHTML=`${lbHead()}${lbTabs(1)}
-<div class="hxhero"><img src="${HI[h]}" alt=""><div class="hxhf"></div><div class="hxhn"><b>${H[h][0]}</b><small>${TITLES[h]}</small></div><button class="hxhc" onclick="pHero()">⇄ ĐỔI TƯỚNG</button></div>
+<div class="hxhero"><img src="${HI[h]}" alt=""><div class="hxhf"></div><div class="hxhn"><b>${H[h][0]}</b><small>${TITLES[h]}</small></div><button class="hxhc" onclick="window._hrt=1;pHero()">⇄ ĐỔI TƯỚNG</button></div>
 <div class="hxpn"><div class="hxpb" style="--c:${TCOL[k]}"><em>${D.name}</em><span class="hxbw">${rkLogo(k,84)}${k<5?`<u>${RN3[2-D.i]}</u>`:""}</span></div><div class="hxpr"><div class="hxpw">${S.pvw|0} thắng - ${S.pvl|0} thua</div><div class="hxpbar"><u style="width:${pc}%"></u></div><div class="hxpl"><span>${l1}</span><span>${l2}</span></div><div class="hxpt">${pv} điểm xếp hạng</div></div></div>
-<label class="olb hxnk">Tên hiển thị<input id="onk" class="oin" maxlength="14" value="${esc(nick())}" oninput="S.nick=this.value.trim().slice(0,14)||S.nick;sv()" onchange="nickSrv()"></label>
+<div class="hxs" style="margin:6px 16px 0"><b>BẠN BÈ ĐANG ONLINE</b></div><div id="fol" style="margin:0 16px">${typeof foBox=="function"?foBox():""}</div>
 <div class="hxro"><button class="hxtp" onclick="pvpCreate()">${lbSv(LB2.plus)}<span>TẠO PHÒNG</span></button><div class="hxjn"><button onclick="pvpJoin()">${lbSv(LB2.door)}VÀO PHÒNG</button><input id="ocin" class="oin" maxlength="8" placeholder="Nhập mã phòng..." autocomplete="off" style="text-transform:uppercase"></div></div>
 <p class="hxhi">Phòng riêng dùng để luyện tập với bạn bè, không tính điểm và không nhận coin.</p>
 <button class="hxq" onclick="pvpQuick()"><svg class="hxqi" viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 11-7 18-16 22C15 40 8 33 8 22V10z" fill="#9b1d10" stroke="#ffe08a" stroke-width="2.4"/><path d="M14 16l20 20M34 16L14 36" stroke="#fff3c4" stroke-width="3.4" stroke-linecap="round"/></svg><span>GHÉP TRẬN XẾP HẠNG</span><small>Thắng +25 điểm +50 coin · thua −15 điểm${pv>=1500?" · Cao Thủ ±1 sao":""}</small></button>
@@ -3519,7 +3536,7 @@ async function KILL(h,w,hitCb){if(window.KILL2)return window.KILL2(h,w,hitCb);
 }
 window.ult=async function(w){const P=pl[w];if(P.mp<80||busy||ended)return;P.mp-=80;busy=true;ul=1;const h=P.h;if(w==0)qp(2);upd();
  await KILL(h,w,n=>HF(h,w,n));
- if(h==3&&!ended&&findM(g).length)await resolve(w);if(h==3&&!ended&&!moves().length){g=gen();draw()}ul=0;upd();busy=false};
+ if(h==3&&!ended&&findM(g).length)await resolve(w);if(h==3&&!ended&&!moves().length){g=gen();draw();regenFx()}ul=0;upd();busy=false};
 window.prev=async function(h){if(ul||window._pv)return;window._pv=1;const _pp=$("#pp"),_on=_pp.classList.contains("on");_pp.classList.remove("on");
  await KILL(h,0,n=>{if(n!=2)return;bg(null,h==10?"-30 · -30 HP":"-"+DM[h]+" HP","#ff3a2a",-70);FXT[h].forEach(([t,c],k)=>setTimeout(()=>bg(null,t,c,k*58,1),250+k*400))});
  window._pv=0;if(_on)_pp.classList.add("on")};
