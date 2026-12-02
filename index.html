@@ -1076,8 +1076,16 @@ img.rkl2{object-fit:contain}.rkl2.lkd{filter:grayscale(.9) brightness(.5)}
 #foin .fob{display:flex;gap:8px}#foin .fob .btn{flex:1;margin:0}
 @keyframes foin{from{transform:translate(-50%,-30px);opacity:0}}
 @keyframes hxtp{0%,100%{opacity:1}50%{opacity:.86}}
-@keyframes rkhs{to{opacity:1}}@keyframes rkhf{0%,100%{opacity:1}50%{opacity:.9}}@keyframes rkhu{to{opacity:1}}
 .xscr *,.xscr *::before,.xscr *::after{animation-play-state:paused!important}
+.scp{display:inline-flex;align-items:baseline;gap:5px;margin-top:2px;padding:1px 8px;border-radius:9px;background:#00000066;border:1px solid #e8b84a88;font:800 10px/1.5 system-ui;letter-spacing:.08em;color:#f6dfab;width:max-content}
+.scp b{font-size:14px;color:#ffe27a;letter-spacing:0;min-width:2ch;text-align:right}.scp.pu b{animation:scpu .45s ease-out}
+@keyframes scpu{40%{transform:scale(1.35);color:#fff}}
+.scr2{margin:6px 0 4px;padding:10px 12px;border-radius:14px;border:1.5px solid #e8b84a;background:linear-gradient(#3a130d,#220906);text-align:center}
+.scr2 small{display:block;font-size:11px;letter-spacing:.16em;color:#f6dfab;font-weight:800}.scr2 b{display:block;font:900 34px/1.15 Georgia,serif;color:#ffe27a;text-shadow:0 2px 0 #000a}
+.scr2 em{display:block;font-style:normal;font-weight:800;font-size:13px;color:#8fffb0}.scr2 p{margin:4px 0 0;font-size:11px;line-height:1.4;color:#d9bf8a}
+.scrl{margin:6px 0;padding:10px 12px;border-radius:12px;border:1px solid #e8b84a66;background:#1a0705;font-size:12.5px}.scrl>b{display:block;margin-bottom:6px;color:#ffd98a;letter-spacing:.1em;font-size:12px}
+.scrl ul{list-style:none;margin:0;padding:0}.scrl li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed #e8b84a33}.scrl li:last-child{border:0}.scrl li b{color:#ffe27a;text-align:right}
+.scrd{margin:0 0 8px}.scrd summary{cursor:pointer;padding:8px 12px;border-radius:10px;border:1px solid #e8b84a66;background:#2a0b08;color:#ffd98a;font-weight:800;font-size:12.5px}
 /* ===== Cấp độ · nhiệm vụ · xếp hạng · hồ sơ ===== */
 .mtl{display:flex;align-items:center;gap:8px;min-width:0}
 .lvc{display:flex;flex-direction:column;gap:3px;min-width:62px;padding:5px 10px 6px;border:2px solid #f2c862;border-radius:14px;background:linear-gradient(#3e160c,#1c0804);box-shadow:0 0 0 2px #2a0f08,0 3px 6px #000a;cursor:pointer}
@@ -1506,7 +1514,7 @@ while(!ended){const ms=findM(g);if(!ms.length)break;cb++;const cl=new Set(),sp=[
 ms.forEach(m=>{eff(w,m.t,m.n);if(m.n>=4){sp.push({i:mv&&mv.includes(m.c[1])?m.c[1]:mv&&m.c.includes(mv[0])?mv[0]:m.c[1],t:m.t,s:m.n>=5?2:1});if(pl[w].h==10){const j=m.c.find(x=>x!=sp[sp.length-1].i);if(j!=null){sp.push({i:j,t:m.t,s:1});flt(w,"+1 Ô ĐẶC BIỆT","#ffd23c")}}if(w==0)qp(3)}m.c.forEach(i=>cl.add(i))});
 const q=[...cl],ex=new Set();let act=0;
 while(q.length){const i=q.pop(),c=g[i];if(c&&c.s){act=Math.max(act,c.s);const L=c.s==2?[...rowOf(i),...colOf(i)]:RR()<.5?rowOf(i):colOf(i);L.forEach(j=>{if(!cl.has(j)){cl.add(j);ex.add(j);q.push(j)}})}}
-const cnt={};ex.forEach(j=>{if(g[j])cnt[g[j].t]=(cnt[g[j].t]||0)+1});Object.keys(cnt).forEach(t=>{if(cnt[t]>=3)eff(w,+t,3)});
+window.scAdd&&scAdd(w,ms,ex.size,act,cb);const cnt={};ex.forEach(j=>{if(g[j])cnt[g[j].t]=(cnt[g[j].t]||0)+1});Object.keys(cnt).forEach(t=>{if(cnt[t]>=3)eff(w,+t,3)});
 if(cb>1)combo(cb);
 if(act){cheer(act==2?"SIÊU PHẨM":"TUYỆT VỜI",act==2);if(act==2){rbFlash();snd("chime")}else snd("ting")}
 pop=cl;xp=act==1?cl:new Set();draw();burst(cl,act==2?2:0);snd("p",cb);upd();await sl(act?380:330);pop=new Set();xp=new Set();cl.forEach(i=>g[i]=null);sp.forEach(s=>g[s.i]={t:s.t,s:s.s,nw:1});fall();draw();g.forEach((c,i)=>{if(c){c.f=0;if(c.nw)newFx(i,c.s)}});await sl(270);g.forEach(c=>{if(c)c.nw=0})}
@@ -1588,13 +1596,13 @@ $("#bE").onclick=()=>{if(turn==0&&!busy)myEnd()};$("#bU").onclick=()=>{myUlt()};
 $("#sm").onclick=()=>{S.mus=S.mus===0?1:0;sv();upd()};$("#sf").onclick=()=>{S.sfx=S.sfx===0?1:0;sv();upd()};
 $("#bQ").onclick=()=>{if(ul)return;if(!qq){qq=1;$("#bQ").textContent="XÁC NHẬN?";setTimeout(()=>{qq=0;$("#bQ").textContent="BỎ CUỘC"},2500)}else{qq=0;$("#bQ").textContent="BỎ CUỘC";window.QUIT=1;fin(1)}};
 function start(m,h){window.QM=[0,0,0,0,0,0];mode=m;mH=h;window.smStart&&smStart(m);const a=Math.random()*12|0;diff=m=="s"?Math.min(streak+1,8):m=="r"?tierIdx()*2:m=="h"?3:2;
-pl=[mk(150,h),mk(150,a)];pl[0].max=pl[0].hp;pl.forEach(p=>{if(p.h==7)p.mp=10});const _mb=svSetup(m);stunned=0;skip=-1;gid++;turn=0;tt=15;tot=1;rs=(crypto.getRandomValues(new Uint32Array(1))[0])||1;g=gen();busy=false;ended=false;sel=null;aiSel=null;aiT=null;pop=new Set();show("bt");draw();upd();tutor();if(_mb)setTimeout(()=>{bg(null,_mb[0],_mb[1],0,1)},350)}
+pl=[mk(150,h),mk(150,a)];pl[0].max=pl[0].hp;pl.forEach(p=>{if(p.h==7)p.mp=10});const _mb=svSetup(m);stunned=0;skip=-1;gid++;turn=0;PTS=[0,0];PST={m3:0,m4:0,m5:0,sp:0,cb:1};tt=15;tot=1;rs=(crypto.getRandomValues(new Uint32Array(1))[0])||1;g=gen();busy=false;ended=false;sel=null;aiSel=null;aiT=null;pop=new Set();show("bt");draw();upd();window.scShow&&scShow();tutor();if(_mb)setTimeout(()=>{bg(null,_mb[0],_mb[1],0,1)},350)}
 function again(){if(pvp)return pvpRematch();start(mode,mH)}
 function fin(w){if(ended)return;ended=true;window.smEnd&&smEnd();if(pvp&&!fin.rx)tx({t:"fin",w});const win=w==0;let c=win?svCoin():0,ex="";if(pvp)ex=pvpRes(win,w);if(pvp&&pvp.fr)c=0;
 if(mode=="r"){const d=win?25:w<0?0:(S.rp>=1500?-25:-15);window.RP0=S.rp;S.rp=Math.max(0,S.rp+d);ex=`Điểm xếp hạng ${d>=0?"+":""}${d} → ${S.rp} (${tiers[tierIdx()][0]})`}
 if(mode=="s"){if(win){streak++;S.best=Math.max(S.best,streak);window.SVhp=pl[0].hp;c=svCoin();ex=`Đã vượt ${streak} ải · Máu còn ${pl[0].hp}/${pl[0].max} · Kỷ lục ${S.best}`}else{ex=`Hành trình dừng ở ải ${streak+1} · Đã vượt ${streak} ải · Kỷ lục ${S.best}`;streak=0;window.SVhp=0}}if(mode=="h")ex=window.HMOD?"Luật: "+window.HMOD:"";
 snd(win?"w":"l");S.coin+=c;qp(0);if(win)qp(1);if(mode=="p"&&!(pvp&&pvp.fr))qp(4);if(win&&(mode=="r"||mode=="p")&&!(pvp&&pvp.fr))qp(5);if(!S.acct)S.xp=(S.xp||0)+(win?30:12);sv();if(S.acct&&sb&&mode!="p")srvFinish(w);else if(S.acct&&sb)pvpReport(w);
-rsBuild(win,w,c,ex);$("#rs").classList.add("on")}
+rsBuild(win,w,c,ex);$("#rs").classList.add("on");window.scEnd&&scEnd(win)}
 // ===== màn hình =====
 function show(id){document.querySelectorAll(".scr").forEach(e=>e.classList.toggle("on",e.id==id));$("#rs").classList.remove("on")}
 const coinH=()=>`<span class="coin"></span>${S.coin}`;
@@ -1875,15 +1883,15 @@ async function lvAll(){for(let L=2;L<=lvOf(S.xp);L++)if(!(S.lvc||[]).includes(L)
 function claimLv(L){if(S.acct&&sb)return claimLvSrv(L);if(lvOf(S.xp)>=L&&!(S.lvc||[]).includes(L)){(S.lvc=S.lvc||[]).push(L);const r=lvRew(L);S.coin+=r.c;S.te+=r.e;sv();pPass()}}
 async function claimLvSrv(L){try{await sb.rpc("claim_level",{p_l:L})}catch(e){}await syncState();pPass()}
 /* ===== XẾP HẠNG ===== */
-let rkTab=0,rkHero=-1;const RKT=["PvP","Với AI","Sinh tồn","Tướng"],RKK=["pvp","ai","surv"];
+let rkTab=0,rkHero=-1;const RKT=["PvP","Với AI","Sinh tồn","Tướng","Điểm"],RKK=["pvp","ai","surv"];
 const mdl=r=>r<=3?`<span class="mdl ${["g","s","b"][r-1]}">${r}</span>`:`<span class="lbn">${r}</span>`;
 function rkTabs(){return`<div class="tabs">${RKT.map((n,k)=>`<button class="${rkTab==k?"on":""}" onclick="pRank(${k},-1)">${n}</button>`).join("")}</div>`}
 async function pRank(t,hh){if(t!=null)rkTab=t;if(hh!=null)rkHero=hh;pg("XẾP HẠNG",snBar()+rkTabs()+'<button class="rki" onclick="pRankInfo()">ⓘ CÁC BẬC RANK &amp; PHẦN THƯỞNG</button><div id="rkb" class="rkb"><p class="gi">Đang tải bảng xếp hạng...</p></div>');
 if(!(S.acct&&sb)){$("#rkb").innerHTML='<div class="lbm">Đăng nhập để tham gia bảng xếp hạng.</div><button class="btn big" onclick="pAuth()">ĐĂNG NHẬP</button>';return}
-const tab=rkTab,hero=rkHero;let r;try{r=tab<3?await sb.rpc("leaderboard",{p_kind:RKK[tab]}):await sb.rpc("hero_board",{p_hero:hero})}catch(e){r={error:e}}
+const tab=rkTab,hero=rkHero;let r;try{r=tab==4?await sb.rpc("score_board"):tab<3?await sb.rpc("leaderboard",{p_kind:RKK[tab]}):await sb.rpc("hero_board",{p_hero:hero})}catch(e){r={error:e}}
 if(tab!=rkTab||hero!=rkHero)return;const el=$("#rkb");if(!el)return;if(r.error||!r.data){el.innerHTML='<div class="lbm">Không tải được bảng xếp hạng. Kiểm tra mạng rồi thử lại.</div><button class="btn" onclick="pRank()">TẢI LẠI</button>';return}
 const d=r.data;let h="";
-if(tab<3){const kind=RKK[tab],me=d.me,mine=tab==0?S.prp|0:tab==1?S.rp|0:S.best|0;
+if(tab==4){h=scBoardHtml(d)}else if(tab<3){const kind=RKK[tab],me=d.me,mine=tab==0?S.prp|0:tab==1?S.rp|0:S.best|0;
 h=`<div class="lbm">${me?`Hạng của bạn: <b>#${me.r}</b> · ${me.v} ${kind=="surv"?"trận liền":"điểm"} ${kind=="surv"?"":tBadge(me.v)}`:kind=="pvp"?"Đấu online với người chơi khác để lên bảng":kind=="ai"?"Đánh XẾP HẠNG VỚI AI để lên bảng":"Chơi SINH TỒN AI để lập kỷ lục"}</div><div class="lbl">${(d.rows||[]).map(x=>`<div class="lbr${x.me?" me":""}">${mdl(x.r)}${x.a!=null?avt(x.a,kind=="surv"?lvT(x.l):tIx(x.v),40):`<span class="lba">${esc(x.n).slice(0,1).toUpperCase()}</span>`}<div class="lbi"><b>${esc(x.n)}</b><small>Cấp ${x.l}</small></div><div class="lbv"><b>${x.v}</b>${kind=="surv"?"<small>trận liền</small>":tBadge(x.v)}</div></div>`).join("")||'<p class="gi">Chưa có ai trên bảng. Hãy là người đầu tiên!</p>'}</div>`}
 else if(hero<0){const rows=d.rows||[];h=`<div class="lbm">Tướng được chọn và thắng nhiều nhất toàn máy chủ · chạm vào tướng để xem top người chơi</div><div class="lbl">${rows.map((x,i)=>{const wr=x.p?Math.round(x.w/x.p*100):0;return`<div class="lbr" onclick="pRank(3,${x.h})">${mdl(i+1)}<img class="lba" src="${HI[x.h]}"><div class="lbi"><b>${H[x.h][0]}</b><div class="qbar"><u style="width:${wr}%"></u></div><small>${x.p} trận · ${x.w} thắng</small>${mastBadge(mastOf(x.h))}</div><div class="lbv"><b>${wr}%</b><small>tỉ lệ thắng</small></div></div>`}).join("")}</div>`}
 else{const me=d.me,mm=me?me.m:mastOf(hero);h=`<div class="rkh"><button class="btn sm dk" onclick="pRank(3,-1)">‹ TẤT CẢ TƯỚNG</button><img src="${HI[hero]}"><b>${H[hero][0]}</b></div>${mastCard(hero,mm,me)}<div class="lbl">${(d.rows||[]).map(x=>`<div class="lbr${x.me?" me":""}">${mdl(x.r)}${x.a!=null?avt(x.a,lvT(x.l),40):`<span class="lba">${esc(x.n).slice(0,1).toUpperCase()}</span>`}<div class="lbi"><b>${esc(x.n)}</b><small>Cấp ${x.l} · ${x.w} thắng / ${x.p} trận</small></div><div class="lbv"><b>${x.m!=null?x.m:x.w}</b>${mastBadge(x.m!=null?x.m:x.w*10)}</div></div>`).join("")||'<p class="gi">Chưa có ai dùng tướng này.</p>'}</div>`}
@@ -3221,6 +3229,21 @@ async function pFrHist(id){const nm=esc(FO.nm[id]||"Bạn bè");pg("LỊCH SỬ 
 (()=>{let t=0;addEventListener("scroll",()=>{if(!t)document.body.classList.add("xscr");clearTimeout(t);t=setTimeout(()=>{t=0;document.body.classList.remove("xscr")},160)},{passive:true,capture:true})})();
 /* hết nước đi → xáo bàn có thông báo (không đổi bàn đột ngột) */
 function regenFx(){try{bg(turn,"HẾT NƯỚC ĐI · XÁO LẠI BÀN","#ffe27a",0,1)}catch(e){}try{const b=document.getElementById("bd");b&&b.animate([{opacity:.15,transform:"scale(.95)"},{opacity:1,transform:"none"}],{duration:520,easing:"ease-out"})}catch(e){}}
+/* ===== HỆ THỐNG ĐIỂM · ĐẤU THƯỜNG VỚI AI ===== */
+let PTS=[0,0],PST={m3:0,m4:0,m5:0,sp:0,cb:1};
+const SCRULE=`<div class="scrl"><b>CÁCH TÍNH ĐIỂM</b><ul><li><span>Ghép 3 icon</span><b>30</b></li><li><span>Ghép 4 icon (tạo ô đặc biệt)</span><b>80</b></li><li><span>Ghép 5 icon</span><b>150</b></li><li><span>Ghép 6 icon trở lên</span><b>200</b></li><li><span>Ô đặc biệt ăn hàng/cột</span><b>15 / ô</b></li><li><span>Ô đặc biệt cấp 2 (hàng + cột)</span><b>20 / ô</b></li><li><span>Combo liên hoàn</span><b>×1,5 · ×2 · ×2,5 · ×3</b></li><li><span>Thắng trận</span><b>100 + 2 × máu còn</b></li></ul></div>`;
+function scAdd(w,ms,exN,act,cb){if(mode!="a")return;let p=0;ms.forEach(m=>{const n=m.n;p+=n>=6?200:n==5?150:n==4?80:30;if(w==0){if(n>=5)PST.m5++;else if(n==4)PST.m4++;else PST.m3++}});
+ if(w==0){PST.sp+=exN;PST.cb=Math.max(PST.cb,cb)}p+=exN*(act==2?20:15);const mul=Math.min(3,1+(cb-1)*.5);p=Math.round(p*mul);PTS[w]+=p;
+ try{flt(w,"+"+p+(exN?" · phá "+exN+" ô":"")+(mul>1?" ×"+mul:""),"#ffe27a")}catch(e){}scShow()}
+function scShow(){[0,1].forEach(o=>{const q=document.getElementById("p"+o);if(!q)return;let c=q.querySelector(".scp");
+ if(mode!="a"){if(c)c.remove();return}
+ if(!c){const hn=q.querySelector(".hn");if(!hn)return;c=document.createElement("div");c.className="scp";c.innerHTML='ĐIỂM <b>0</b>';hn.after(c);c._v=0}
+ const b=c.querySelector("b"),to=PTS[o],from=c._v|0;if(from===to){b.textContent=to;return}c.classList.remove("pu");void c.offsetWidth;c.classList.add("pu");
+ const t0=performance.now();c._v=to;const f=t=>{const k=Math.min(1,(t-t0)/450);b.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+function scEnd(win){if(mode!="a")return;const bonus=win?100+2*Math.max(0,pl[0].hp):0,tot=PTS[0]+bonus,old=S.bsc|0,nb=tot>old;if(nb){S.bsc=tot;try{sv()}catch(e){}}
+ const rze=document.querySelector("#rs .rze");if(rze)rze.insertAdjacentHTML("beforebegin",`<div class="scr2"><small>ĐIỂM TRẬN ĐẤU</small><b>${tot}</b><em>${nb?"🏆 KỶ LỤC MỚI!":"Kỷ lục của bạn: "+old}</em><p>${PST.m3} nhóm 3 · ${PST.m4} nhóm 4 · ${PST.m5} nhóm 5+ · phá ${PST.sp} ô bằng ô đặc biệt · combo tối đa ×${Math.min(3,1+(PST.cb-1)*.5)}${win?" · thưởng thắng +"+bonus:""}</p></div>`);
+ if(S.acct&&sb&&tot>0)try{Promise.resolve(sb.rpc("submit_score",{p_score:Math.min(tot,30000)})).catch(()=>{})}catch(e){}}
+function scBoardHtml(d){const me=d.me;return`<div class="lbm">${me?`Hạng điểm của bạn: <b>#${me.r}</b> · ${me.v} điểm`:"Chơi ĐẤU THƯỜNG với AI để lên bảng điểm cao"}${S.bsc?`<br><small>Kỷ lục trên máy này: ${S.bsc}</small>`:""}</div><details class="scrd"><summary>ⓘ CÁCH TÍNH ĐIỂM</summary>${SCRULE}</details><div class="lbl">${(d.rows||[]).map(x=>`<div class="lbr${x.me?" me":""}">${mdl(x.r)}${x.a!=null?avt(x.a,0,40):`<span class="lba">${esc(x.n).slice(0,1).toUpperCase()}</span>`}<div class="lbi"><b>${esc(x.n)}</b><small>Cấp ${x.l}</small></div><div class="lbv"><b>${x.v}</b><small>điểm</small></div></div>`).join("")||'<p class="gi">Chưa có ai trên bảng. Hãy là người đầu tiên!</p>'}</div>`}
 
 /* ===== SẢNH v3: bố cục mới (đầu trang, 2 tab, banner, thẻ chế độ, thanh dưới) ===== */
 const LBI={home:'<path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/>',hero:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 10h6M12 10v6"/>',task:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8.5l1.6 1.6L14 6.8M9 14h6M9 17h4"/>',cup:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4.5a3 3 0 003.6 4M16 6h3.5a3 3 0 01-3.6 4M12 13v4M8.5 20h7M10 17h4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/>',gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/>'};
